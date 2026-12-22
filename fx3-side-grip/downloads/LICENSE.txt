@@ -1,0 +1,18 @@
+FX3 Side Grip, for Sony FX3 and FX30
+
+The handle is based on "Ergonomic camera side handle with cold shoe" on Printables
+https://www.printables.com/model/827212-ergonomic-camera-side-handle-with-cold-shoe
+which is a remix of "Camera gear, Side Handle grip (Arri Rosette mount & 1/4 screws fixed type)"
+by DoNotLeaN / surplusperson. Both are shared under Creative Commons Attribution-NonCommercial.
+
+Changes: adapted to the Sony FX3 and FX30 with a new arm and camera mount, and a woven texture on the grip.
+The texture was made with BumpMesh by CNC Kitchen, https://bumpmesh.com
+It is in the 3MF file only. The SolidCraft and STEP files have a smooth grip.
+
+Licence: Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
+https://creativecommons.org/licenses/by-nc/4.0/
+
+You may print, change and share these files if you give credit as above, link to the licence
+and say what you changed. You may not use them commercially. The files come without any warranty.
+
+Sony, FX3 and FX30 are trademarks of Sony Group Corporation. This design is not made or endorsed by Sony.

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visits</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Familjen Grotesk";font-weight:400 700;font-display:swap;src:url(../assets/fonts/familjen-grotesk-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:"Familjen Grotesk";font-weight:400 700;font-display:swap;src:url(../assets/fonts/familjen-grotesk-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2122,U+2212}
+:root{--ink:#14130f;--soft:#5d5a53;--line:#e4e2dc;--landing:#0b8a6c;--long-reach:#2348e0;--fx3-side-grip:#d99b00;--pathtracer:#c8362a;--pad:clamp(18px,4vw,64px)}
+*{box-sizing:border-box;margin:0}body{font:400 17px/1.45 "Familjen Grotesk",sans-serif;color:var(--ink);background:#fff;font-variant-numeric:tabular-nums;padding:clamp(24px,4vw,56px) var(--pad) 80px;max-width:1240px;margin:auto}
+a{color:inherit;text-underline-offset:.18em}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1{font-size:clamp(40px,6vw,76px);letter-spacing:-.04em;line-height:1}h2{font-size:clamp(24px,2.4vw,32px);letter-spacing:-.02em;line-height:1.1;margin:64px 0 6px}.soft{color:var(--soft);max-width:65ch}
+.top{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between}
+.when{display:flex}.when button{font:inherit;font-weight:700;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:none;color:inherit;cursor:pointer;margin-left:-2px}.when [aria-pressed=true]{background:var(--ink);color:#fff}
+.tiles{display:grid;grid-template-columns:1.25fr repeat(4,1fr);gap:20px 28px;margin:44px 0 0;padding:0}.tiles dt{display:flex;align-items:center;gap:9px}.tiles dd{margin:4px 0 0;font-size:clamp(34px,3.6vw,50px);font-weight:700;letter-spacing:-.03em;line-height:1}.tiles div:first-child dd{font-size:clamp(48px,6vw,84px)}
+.k{flex:none;width:13px;height:13px;border-radius:3px;background:var(--c)}
+.plot{position:relative;margin-top:26px;padding-left:46px}.grid{position:absolute;inset:0 0 0 46px;pointer-events:none}.grid span{position:absolute;left:0;right:0;border-top:1px solid var(--line)}.grid b{position:absolute;right:calc(100% + 10px);top:-.75em;font-weight:400;font-size:14px;color:var(--soft)}
+.cols{position:relative;display:flex;height:220px}.col{flex:1;display:flex;flex-direction:column-reverse;align-items:center;gap:2px;min-width:0;padding:0 1px;outline-offset:-2px}.col i{display:block;width:100%;max-width:24px;height:var(--h);background:var(--c)}.col i:last-child{border-radius:4px 4px 0 0}.col:hover,.col:focus-visible{background:#f3f1ec}
+.axis{display:flex;justify-content:space-between;color:var(--soft);font-size:14px;margin-top:8px}
+.tip{position:absolute;bottom:calc(100% - 210px);z-index:2;background:#fff;border:1px solid var(--ink);padding:10px 14px;pointer-events:none;white-space:nowrap;font-size:15px}.tip p{display:flex;gap:9px;align-items:center}.tip p::before{content:"";width:14px;height:3px;background:var(--c)}.tip[hidden]{display:none}
+table{width:100%;border-collapse:collapse;margin-top:18px}th,td{padding:9px 0 9px 18px;text-align:right;border-bottom:1px solid var(--line);font-weight:400}th:first-child{text-align:left;padding-left:0;max-width:16em}thead th{font-size:15px;color:var(--soft);vertical-align:bottom}thead .k{display:inline-block;margin-right:7px}td.sum{font-weight:700}td.none{color:#8d897f}.bar{width:34%;min-width:120px}.bar div{display:flex;gap:2px;height:16px}.bar i{width:var(--w);min-width:3px;background:var(--c)}.bar i:last-child{border-radius:0 4px 4px 0}
+.more{font:inherit;font-weight:700;background:none;border:0;padding:12px 0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:.18em}.foot{margin-top:64px}
+#out[aria-busy=true]{opacity:.5}
+@media (max-width:760px){.tiles{grid-template-columns:1fr 1fr}.tiles div:first-child{grid-column:1/-1}.bar{display:none}th,td{padding-left:8px;font-size:15px}thead th .k+span{display:none}thead .k{margin:0}.plot{padding-left:34px}.grid{left:34px}}
+</style>
+</head>
+<body>
+<div class="top"><h1>Visits</h1><div class="when" role="group" aria-label="Period"><button type="button" data-days="7" aria-pressed="false">7 days</button><button type="button" data-days="30" aria-pressed="true">30 days</button><button type="button" data-days="0" aria-pressed="false">All</button></div></div>
+<main id="out" aria-live="polite" aria-busy="true"><p class="soft" style="margin-top:40px">Reading the numbers…</p></main>
+<p class="soft foot">Read from GitHub each time you open this page. A new visit shows up after some minutes. Counted without cookies: one visit is one browser tab, and the country is a guess from the time zone of the visitor’s clock. To leave out your own visits, open the <a href="../#ignore-me">front page with #ignore-me</a> once in each browser you use.</p>
+<script type="module">
+const SITES = { landing: 'Landing page', 'long-reach': 'Long Reach', 'fx3-side-grip': 'FX3 Side Grip', pathtracer: 'Pathtråcer' }, KEYS = Object.keys(SITES), MINE = 'gummianden/3dprintfiles', TRACER = 'gummianden/pathtraacer';
+const out = document.getElementById('out'), nf = new Intl.NumberFormat('en'), day = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10), nice = d => new Date(d + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+const el = (t, p = {}, ...k) => { const { style, ...rest } = p, e = Object.assign(document.createElement(t), rest); for (const s in style) e.style.setProperty(s, style[s]); e.append(...k); return e; }, key = s => el('span', { className: 'k', style: { '--c': `var(--${s})` } });
+// a repo without counters yet simply has no visits; other errors are told
+const get = async (url, kind, none) => { const r = await fetch(url, { cache: 'no-store' }); if (r.status === 404) return none; if (!r.ok) throw Error(r.status); return r[kind](); }, raw = (repo, f, kind, none) => get(`https://raw.githubusercontent.com/${repo}/main/stats/${f}`, kind, none), lines = s => s.trim().split(/\r?\n/).slice(1).filter(Boolean);
+let rows = [], names, days = 30;
+
+async function read() {
+  const [n, rel, csv, was, tRel, tCsv, tWas] = await Promise.all([get('names.json', 'json'), get(`https://api.github.com/repos/${MINE}/releases?per_page=100`, 'json', []), raw(MINE, 'visits.csv', 'text', ''), raw(MINE, 'counters.json', 'json', {}), get(`https://api.github.com/repos/${TRACER}/releases/tags/visits`, 'json', { assets: [] }), raw(TRACER, 'visits.csv', 'text', ''), raw(TRACER, 'counters.json', 'json', {})]);
+  names = n; const code = {}; for (const t of ['country', 'source', 'page']) code[t] = Object.fromEntries(Object.entries(n[t]).map(([k, v]) => [v, k]));
+  rows = lines(csv).map(l => { const [date, site, type, name, v] = l.split(','); return { date, site, type, name, v: +v }; });
+  for (const l of lines(tCsv)) { const m = l.match(/^([^,]*),([^,]*),"?(.*?)"?,(\d+)$/); if (m) rows.push({ date: m[1], site: 'pathtracer', type: m[2] === 'total' ? 'visit' : m[2], name: code[m[2]]?.[m[3]] || m[3], v: +m[4] }); }
+  // what GitHub has counted since the table was last saved belongs to today
+  const fresh = (site, file, v) => { if (v <= 0) return; const i = file.indexOf('-'); rows.push({ date: day(0), site, type: i < 0 ? file : file.slice(0, i), name: i < 0 ? 'all' : file.slice(i + 1), v }); };
+  for (const r of rel) if (r.tag_name.startsWith('visits-')) { const s = r.tag_name.slice(7); for (const a of r.assets) { const f = a.name.slice(0, -4); fresh(s, f, a.download_count - (was[s + '/' + f] || 0)); } }
+  for (const a of tRel.assets) { const f = a.name.slice(0, -4); fresh('pathtracer', f, a.download_count - (tWas[f] || 0)); }
+}
+
+function table(title, note, first, list) {
+  const show = 12, max = Math.max(1, ...list.map(r => r.sum)), body = el('tbody'), line = r => el('tr', {}, el('th', { scope: 'row', textContent: r.name }), el('td', { className: 'bar' }, el('div', { ariaHidden: 'true' }, ...KEYS.filter(k => r[k]).map(k => el('i', { style: { '--c': `var(--${k})`, '--w': r[k] / max * 100 + '%' } })))), ...KEYS.map(k => el('td', { className: r[k] ? '' : 'none', textContent: r[k] ? nf.format(r[k]) : '–' })), el('td', { className: 'sum', textContent: nf.format(r.sum) }));
+  body.append(...list.slice(0, show).map(line)); const t = el('table', {}, el('thead', {}, el('tr', {}, el('th', { scope: 'col', textContent: first }), el('td', { className: 'bar' }), ...KEYS.map(k => el('th', { scope: 'col', title: SITES[k], ariaLabel: SITES[k] }, key(k), el('span', { textContent: SITES[k] }))), el('th', { scope: 'col', textContent: 'All' }))), body), parts = [el('h2', { textContent: title }), el('p', { className: 'soft', textContent: note })];
+  if (!list.length) return [...parts, el('p', { style: { 'margin-top': '14px' }, textContent: 'Nothing counted in this period.' })]; parts.push(t);
+  if (list.length > show) { const b = el('button', { type: 'button', className: 'more', textContent: `Show all ${list.length}` }); b.onclick = () => { body.append(...list.slice(show).map(line)); b.remove(); }; parts.push(b); } return parts;
+}
+function draw() {
+  const from = days ? day(days - 1) : '', now = rows.filter(r => r.date >= from), sum = (t, s) => now.reduce((a, r) => a + (r.type === t && (!s || r.site === s) ? r.v : 0), 0);
+  const group = (types, name) => { const m = {}; for (const r of now) if (types.includes(r.type)) { const n = name(r), o = m[n] ??= { name: n, sum: 0 }; o[r.site] = (o[r.site] || 0) + r.v; o.sum += r.v; } return Object.values(m).sort((a, b) => b.sum - a.sum || a.name.localeCompare(b.name)); };
+  const visits = rows.filter(r => r.type === 'visit'), start = visits.reduce((a, r) => r.date < a ? r.date : a, day(0)), span = days || Math.min(90, Math.max(7, Math.round((Date.parse(day(0)) - Date.parse(start)) / 864e5) + 1)), list = Array.from({ length: span }, (_, i) => { const d = day(span - 1 - i), o = { d, sum: 0 }; for (const r of visits) if (r.date === d) { o[r.site] = (o[r.site] || 0) + r.v; o.sum += r.v; } return o; });
+  const peak = Math.max(...list.map(o => o.sum)), top = [4, 8, 12, 20, 40, 80, 120, 200, 400, 800, 1200, 2000, 4000, 8000, 12000, 20000].find(n => n >= peak) || peak, tip = el('div', { className: 'tip', hidden: true }), cols = el('div', { className: 'cols' });
+  for (const [i, o] of list.entries()) { const c = el('div', { className: 'col', tabIndex: o.sum ? 0 : -1, role: 'img', ariaLabel: `${nice(o.d)}: ${o.sum} visits` }, ...KEYS.filter(k => o[k]).map(k => el('i', { style: { '--c': `var(--${k})`, '--h': o[k] / top * 100 + '%' } }))); const on = () => { tip.replaceChildren(el('strong', { textContent: `${nf.format(o.sum)} ${o.sum === 1 ? 'visit' : 'visits'}, ${nice(o.d)}` }), ...KEYS.filter(k => o[k]).map(k => el('p', { style: { '--c': `var(--${k})` } }, el('strong', { textContent: nf.format(o[k]) }), SITES[k]))); tip.hidden = false; const x = c.offsetLeft + c.offsetWidth / 2, w = tip.offsetWidth; tip.style.left = Math.max(0, Math.min(plot.offsetWidth - w, x + 46 - w / 2)) + 'px'; }, off = () => { tip.hidden = true; }; c.addEventListener('pointerenter', on); c.addEventListener('pointerleave', off); c.addEventListener('focus', on); c.addEventListener('blur', off); cols.append(c); }
+  const plot = el('div', { className: 'plot' }, el('div', { className: 'grid' }, ...[0, .25, .5, .75, 1].map(f => el('span', { style: { top: (1 - f) * 220 + 'px' } }, el('b', { textContent: nf.format(top * f) })))), cols, el('div', { className: 'axis' }, el('span', { textContent: nice(list[0].d) }), el('span', { textContent: nice(list.at(-1).d) })), tip);
+  const what = r => r.type === 'download' ? 'Download: ' + (names.download[r.name] || r.name) : r.site === 'pathtracer' ? 'Pathtråcer, ' + (names.page[r.name] || r.name).toLowerCase().replace('stl', 'STL').replace('3mf', '3MF').replace('keyshot', 'KeyShot').replace('danish', 'Danish') : 'The page itself';
+  out.replaceChildren(el('dl', { className: 'tiles' }, el('div', {}, el('dt', { textContent: 'All sites' }), el('dd', { textContent: nf.format(sum('visit')) })), ...KEYS.map(k => el('div', {}, el('dt', {}, key(k), SITES[k]), el('dd', { textContent: nf.format(sum('visit', k)) })))),
+    el('h2', { textContent: 'Visits per day' }), plot,
+    ...table('Where people are', 'Visits from each country, and which site they went to.', 'Country', group(['country'], r => names.country[r.name] || r.name)),
+    ...table('Where they came from', 'The kind of site that linked here.', 'Source', group(['source'], r => names.source[r.name] || r.name)),
+    ...table('What they opened', 'Every time a page was opened, and every file that was downloaded.', 'Page or file', group(['page', 'download'], what))); out.setAttribute('aria-busy', 'false');
+}
+for (const b of document.querySelectorAll('[data-days]')) b.onclick = () => { days = +b.dataset.days; for (const o of document.querySelectorAll('[data-days]')) o.setAttribute('aria-pressed', o === b); if (names) draw(); };
+try { await read(); draw(); } catch (e) { console.warn(e); out.setAttribute('aria-busy', 'false'); out.replaceChildren(el('p', { style: { 'margin-top': '40px' }, textContent: /403|429/.test(e.message) ? 'GitHub allows a limited number of looks per hour. Try again a little later.' : 'The numbers could not be read right now. Try again in a moment.' })); }
+</script>
+</body>
+</html>

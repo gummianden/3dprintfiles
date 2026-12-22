@@ -1,0 +1,13 @@
+# 3D print files by gummianden
+
+> Two free 3D-printable designs and a free 3D renderer. Each has its own page with files, dimensions and instructions. There is no account and nothing to pay.
+
+## Pages
+
+- [Long Reach](https://gummianden.github.io/3dprintfiles/long-reach/): a free, parametric headphone holder for 3D printing. It clamps to the desk with a screw that reaches past a slanted front edge. The ready-made 3MF fits desks of 17 to 32 mm; the SolidCraft file can be changed to other sizes. Licence: CC0. [Summary for machines](https://gummianden.github.io/3dprintfiles/long-reach/llms.txt)
+- [FX3 Side Grip](https://gummianden.github.io/3dprintfiles/fx3-side-grip/): a free left handle for the Sony FX3 and FX30, printed in one part and mounted without a cage, using two 1/4"-20 screws that are 10 mm long under the head. Licence: CC BY-NC 4.0, not for commercial use. An independent project with no connection to Sony. [Summary for machines](https://gummianden.github.io/3dprintfiles/fx3-side-grip/llms.txt)
+- [Pathtråcer](https://gummianden.github.io/pathtraacer/): a free, open source (MIT) product renderer that runs in the browser. It path traces STL, 3MF, GLB, GLTF and OBJ files on the visitor's own computer, with no upload.
+
+## Files
+
+- All files are in [the GitHub repository](https://github.com/gummianden/3dprintfiles), with one folder and one licence for each product. Formats: 3MF, STEP and SolidCraft.

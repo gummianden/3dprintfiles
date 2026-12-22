@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free 3D prints and a free 3D renderer: Long Reach, FX3 Side Grip</title>
+<meta name="description" content="A headphone holder that clamps past a slanted desk edge, a left handle for the Sony FX3 and FX30, and Pathtråcer, a product renderer in your browser. All free.">
+<link rel="canonical" href="https://gummianden.github.io/3dprintfiles/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#2348e0">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gummianden.github.io/3dprintfiles/">
+<meta property="og:title" content="Free 3D prints and a free 3D renderer: Long Reach, FX3 Side Grip">
+<meta property="og:description" content="A headphone holder that clamps past a slanted desk edge, a left handle for the Sony FX3 and FX30, and Pathtråcer, a product renderer in your browser. All free.">
+<meta property="og:image" content="https://gummianden.github.io/3dprintfiles/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three colour fields: a black headphone holder on blue, a black camera handle on yellow, and a still life of glossy balls lit by a lamp on coral">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://gummianden.github.io/3dprintfiles/#site","url":"https://gummianden.github.io/3dprintfiles/","name":"3D print files by gummianden","inLanguage":"en","publisher":{"@type":"Person","name":"gummianden","url":"https://github.com/gummianden"}},{"@type":"CollectionPage","@id":"https://gummianden.github.io/3dprintfiles/#page","url":"https://gummianden.github.io/3dprintfiles/","name":"Free 3D prints and a free 3D renderer: Long Reach, FX3 Side Grip","description":"A headphone holder that clamps past a slanted desk edge, a left handle for the Sony FX3 and FX30, and Pathtråcer, a product renderer in your browser. All free.","inLanguage":"en","isPartOf":{"@id":"https://gummianden.github.io/3dprintfiles/#site"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://gummianden.github.io/3dprintfiles/assets/share.jpg","width":1200,"height":630},"mainEntity":{"@type":"ItemList","numberOfItems":3,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"CreativeWork","name":"Long Reach","url":"https://gummianden.github.io/3dprintfiles/long-reach/","description":"A free, 3D-printable and parametric headphone holder that clamps past the slanted edge of a desk.","isAccessibleForFree":true,"license":"https://creativecommons.org/publicdomain/zero/1.0/"}},{"@type":"ListItem","position":2,"item":{"@type":"CreativeWork","name":"FX3 Side Grip","url":"https://gummianden.github.io/3dprintfiles/fx3-side-grip/","description":"A free, 3D-printable left handle for the Sony FX3 and FX30, mounted with two screws.","isAccessibleForFree":true,"license":"https://creativecommons.org/licenses/by-nc/4.0/"}},{"@type":"ListItem","position":3,"item":{"@type":"WebApplication","name":"Pathtråcer","url":"https://gummianden.github.io/pathtraacer/","description":"A free, open source 3D product renderer in the browser. Path tracing for STL, 3MF, GLB and OBJ.","applicationCategory":"DesignApplication","operatingSystem":"Any, in a current Chrome or Edge","isAccessibleForFree":true,"license":"https://opensource.org/license/mit"}}]}}]}</script>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('motion')==='off')document.documentElement.classList.add('still')}catch(e){}</script>
+</head>
+<body>
+<div class="sheet" id="sheet">
+  <div class="field yellow" id="f-grip"><img class="fallback" src="assets/model/side-grip.webp" alt=""></div>
+  <div class="field blue" id="f-reach"><img class="fallback" src="assets/model/long-reach.webp" alt=""></div>
+  <div class="field coral" id="f-trace"><img class="fallback" src="assets/model/pathtracer.webp" alt=""></div>
+  <canvas id="things" aria-hidden="true"></canvas>
+
+  <header>
+    <h1>Two 3D prints and a renderer. All free.</h1>
+    <div>
+      <a href="https://github.com/gummianden">GitHub</a>
+      <button type="button" id="motion" aria-pressed="false" aria-label="Turn motion off"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pause" d="M5 2v12M11 2v12"/><path class="go" d="m4 2 9 6-9 6z"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+    <a class="panel" id="reach" href="long-reach/">
+      <span class="text">
+        <strong class="name">Long Reach</strong>
+        <span class="line">A headphone holder that clamps past the slanted edge of your desk.</span>
+        <span class="go-to">See the holder<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
+      </span>
+    </a>
+    <a class="panel" id="grip" href="fx3-side-grip/">
+      <span class="text">
+        <strong class="name">FX3 Side Grip</strong>
+        <span class="line">A left handle for the Sony FX3 and FX30. Two screws and it’s on.</span>
+        <span class="go-to">See the grip<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
+      </span>
+    </a>
+    <a class="panel" id="tracer" href="https://gummianden.github.io/pathtraacer/">
+      <span class="text">
+        <strong class="name">Pathtråcer</strong>
+        <span class="line">Realistic product pictures from your 3D files, in the browser. <span class="tip">Move the pointer to move the light.</span></span>
+        <span class="go-to">Open Pathtråcer<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
+      </span>
+    </a>
+  </main>
+</div>
+<script type="module" src="assets/land.js"></script>
+<script src="count.js" defer></script>
+</body>
+</html>

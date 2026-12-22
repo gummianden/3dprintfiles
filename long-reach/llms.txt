@@ -1,0 +1,30 @@
+# Long Reach
+
+> A free, 3D-printable headphone holder that clamps to the edge of a desk. Its thumbscrew sits further in under the desk than on most holders, so it can clamp behind a slanted (bevelled) front edge. The sizes can be changed in a parametric SolidCraft file. Licence CC0 1.0.
+
+Page: https://gummianden.github.io/3dprintfiles/long-reach/
+
+## Facts
+
+- Who it is for: people with a 3D printer, especially with a desk that is slanted under the front edge or that needs other sizes.
+- Desk thickness: the ready-made 3MF fits 17 to 32 mm.
+- Screw: 42 mm from the desk edge in the ready-made 3MF, which clears a slope up to 28 mm deep. It can be moved up to 120 mm in the SolidCraft file.
+- Size of the ready-made holder: 143 mm long, 59 mm high, 50 mm wide, reaches 55 mm over the desk. Screw thread diameter 24 mm.
+- Parts: two (holder and thumbscrew), printed without supports, both fit on a 180 mm bed. No tools needed to mount it.
+- Print settings: PETG, 6 walls, 20% gyroid infill, 0.2 mm layer height, 0.4 mm nozzle. Prepared in Bambu Studio for the Bambu Lab A1 mini.
+- Price: free. Public domain under CC0 1.0: print, change and sell, no credit needed.
+- Status: the pictures are renders of the 3D model. The holder has not been printed in sizes other than the ready-made one.
+
+## Files
+
+- [3MF, ready to print](https://gummianden.github.io/3dprintfiles/long-reach/downloads/long-reach-headphone-holder.3mf): base version for desks of 17 to 32 mm, 5.6 MB
+- [SolidCraft file](https://gummianden.github.io/3dprintfiles/long-reach/downloads/long-reach-headphone-holder.sc): parametric, 20 sizes with a short explanation of each, 1.2 MB
+- [STEP](https://gummianden.github.io/3dprintfiles/long-reach/downloads/long-reach-headphone-holder.step): the same shape as the 3MF, for other CAD programs, 1.0 MB
+- [Licence note](https://gummianden.github.io/3dprintfiles/long-reach/downloads/LICENSE.txt)
+
+## Links
+
+- [All designs](https://gummianden.github.io/3dprintfiles/)
+- [Source files on GitHub](https://github.com/gummianden/3dprintfiles)
+- [SolidCraft](https://solidcraft.io)
+- [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
