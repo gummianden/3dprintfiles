@@ -4,10 +4,10 @@
 
 | | Last 7 days | Last 30 days | In all |
 | --- | ---: | ---: | ---: |
-| Landing page | 23 | 23 | 23 |
+| Landing page | 26 | 26 | 26 |
 | Long Reach | 4 | 4 | 4 |
 | FX3 Side Grip | 1 | 1 | 1 |
 
-Last changed 2026-12-23. Counted without cookies. One visit is one browser tab. The country comes from the time zone of the visitor's clock, so it is a good guess, not a fact. Visitors who ask not to be tracked are not counted.
+Last changed 2026-12-24. Counted without cookies. One visit is one browser tab. The country comes from the time zone of the visitor's clock, so it is a good guess, not a fact. Visitors who ask not to be tracked are not counted.
 
 To leave out your own visits, open https://gummianden.github.io/3dprintfiles/#ignore-me once in each browser you use.
