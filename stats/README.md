@@ -4,7 +4,7 @@
 
 | | Last 7 days | Last 30 days | In all |
 | --- | ---: | ---: | ---: |
-| Landing page | 30 | 30 | 30 |
+| Landing page | 32 | 32 | 32 |
 | Long Reach | 4 | 4 | 4 |
 | FX3 Side Grip | 3 | 3 | 3 |
 
