@@ -4,8 +4,8 @@
 
 | | Last 7 days | Last 30 days | In all |
 | --- | ---: | ---: | ---: |
-| Landing page | 37 | 37 | 37 |
-| Long Reach | 8 | 8 | 8 |
+| Landing page | 39 | 39 | 39 |
+| Long Reach | 9 | 9 | 9 |
 | FX3 Side Grip | 3 | 3 | 3 |
 
 Last changed 2026-12-28. Counted without cookies. One visit is one browser tab. The country comes from the time zone of the visitor's clock, so it is a good guess, not a fact. Visitors who ask not to be tracked are not counted.
